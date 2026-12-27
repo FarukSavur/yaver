@@ -1,6 +1,6 @@
 # Yaver tasarımı
 
-Durum: onay bekliyor (2026-12-27).
+Durum: onaylandı (2026-12-27).
 
 ## Amaç
 
