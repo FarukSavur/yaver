@@ -57,7 +57,7 @@ hepsi zaten bu bilgisayarda çalışır.
    ad ile devamı arasındaki tonlama/duraklama denenerek ayrılır. Tam ayrım vaat edilmez.
 3. Kısa bir ses tonu ve animasyon dinlediğini gösterir. Konuşma bitince kayıt kapanır.
 4. Söz yerelde yazıya çevrilir. Ses diske yazılmaz. Yazı "Yaver" veya "Hey Yaver" ile
-   başlamıyorsa atılır, Claude'a gitmez.
+   başlamıyorsa atılır, Claude'a gitmez. 8. adımdaki devam süresinde bu denetim yapılmaz.
 5. Yazı, ilgili hafıza ve açık uygulama bilgisi Claude'a gider.
 6. Claude yanıt verir ya da araç çağırır. Araçlar aşağıdaki izin kuralından geçer.
 7. Yanıt cümle cümle seslendirilir, bütünü beklenmez.
