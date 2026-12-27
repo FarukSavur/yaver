@@ -54,7 +54,8 @@ hepsi zaten bu bilgisayarda çalışır.
 1. Mikrofon yerelde dinlenir. PipeWire'ın WebRTC yankı engelleyicisi, hoparlörden çıkan
    sesi (müzik ve Yaver'in kendisi) ayıklar.
 2. "Yaver" veya "Hey Yaver" cümlenin başındaysa uyanır. "Ya ver şunu" sözü bu kuralla ve
-   ad ile devamı arasındaki tonlama/duraklama denenerek ayrılır. Tam ayrım vaat edilmez.
+   ad ile devamı arasındaki tonlama/duraklama denenerek ayrılır. Aşama 0'da yazıya bakmak bu
+   sözü ayıramadı; duraklama Aşama 1'de denenir. Tam ayrım vaat edilmez.
 3. Kısa bir ses tonu ve animasyon dinlediğini gösterir. Konuşma bitince kayıt kapanır.
 4. Söz yerelde yazıya çevrilir. Ses diske yazılmaz. Yazı "Yaver" veya "Hey Yaver" ile
    başlamıyorsa atılır, Claude'a gitmez. 8. adımdaki devam süresinde bu denetim yapılmaz.
@@ -139,16 +140,19 @@ Motorlar Aşama 0'da bu bilgisayarda denendi (`../olcum/2026-12-asama-0.md`), se
 |---|---|---|
 | Yazıya çevirme | whisper.cpp, large-v3-turbo q5 | Sessizde 10/10, müzikte 6/10 komut doğru yazıldı |
 | Seslendirme | FreyaTTS-small, "Leyla" | Geçici ses; motor değiştirilebilir ayrı parça olur, daha iyi Türkçe model aranır |
-| Uyanma | Silero VAD, whisper small seçer, turbo doğrular | Müzikte 19/20, üç saatte 0 boşuna uyanma |
+| Uyanma | Silero VAD, whisper small seçer, turbo doğrular | Müzikte 18/20 (ayıklanmış ses), üç saatlik temiz okumada 0 boşuna uyanma |
 
 Modele yalnızca ad ipucu verilir; örnek komut verilmez, çünkü model onları uydurur. Müzikte
 bozuk yazılan komutu Claude bağlamdan düzeltir, emin değilse "Terminali mi açayım?" diye sorar.
 Bu Aşama 1'de ölçülür; yetmezse "Yaver" duyulunca müzik kısılır, komut ondan sonra dinlenir.
 Ses, kullanıcı açıkça istemeden bir bulut servisine gönderilmez.
 
-Ekran belleği başka programlarca doluysa yazıya çevirme işlemciye geçer. Beş dakika
-kullanılmayan turbo ve seslendirme modeli ekran belleğinden çıkar, uyanma anında geri
-yüklenmeye başlar. Uyanma için small bellekte kalır. Üç model birlikte en çok 3 GB kullanır.
+Ekran belleği başka programlarca doluysa sesle uyanma durur ve panel simgesi bunu gösterir.
+Kısayol ve düğme çalışır; söz small ile işlemcide yaklaşık 2,6 saniyede çevrilir (turbo 13
+saniyeyi aştığı için işlemcide kullanılmaz). Yer açılınca eski düzene dönülür.
+Beş dakika kullanılmayan seslendirme modeli bellekten çıkar, uyanma anında geri yüklenmeye
+başlar (yaklaşık 7 saniye). small ve turbo dinleme sürdükçe bellekte kalır, çünkü uyanma
+ikisine de bağlıdır. Üç model birlikte en çok 3 GB kullanır.
 
 ## Animasyon
 
@@ -236,8 +240,9 @@ Her aşama çalışan bir şeyle biter ve ayrı planlanır.
 - Dinlerken boşta işlemci yükü tek çekirdeğin %5'ini geçmez.
 - İzin kuralının her satırı ve harcama sınırı otomatik testle doğrulanır.
 
-Aşama 0'da uyanma ölçüleri tuttu. İşlemci yükü boş makinede yeniden ölçülecek; tutmayan
-sayı için yeni değer kullanıcıya sorulur.
+Aşama 0'da uyanma ölçüleri tuttu; işlemci ölçüsü mikrofon ve yankı engelleyici hariç %2,4
+çıktı, Aşama 1'de bütünüyle ölçülür. Süre ölçüleri Aşama 1'de baştan sona ölçülür;
+tutmayan sayı için yeni değer kullanıcıya sorulur.
 
 ## Denetimden sonra eklenen seçimler
 
