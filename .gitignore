@@ -1,0 +1,4 @@
+/target
+/paket
+__pycache__/
+*.pem

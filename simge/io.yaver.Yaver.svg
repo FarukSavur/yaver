@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>Yaver</title>
+  <defs>
+    <linearGradient id="zemin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#26c0cf"/>
+      <stop offset="1" stop-color="#0c6f8f"/>
+    </linearGradient>
+  </defs>
+  <!-- Alt kenar kalınlığı ve yüzey -->
+  <rect x="10" y="14" width="108" height="106" rx="26" fill="#063f55"/>
+  <rect x="10" y="9" width="108" height="106" rx="26" fill="url(#zemin)"/>
+  <!-- F'nin ikinci kolu: Yaver'in sesi -->
+  <path d="M58 72C68 61 77 77 95 62C88 88 73 81 57 91z" fill="#ffd166"/>
+  <!-- Y: tek kalem hareketi -->
+  <path d="M20 27C36 24 47 35 55 51C66 27 82 41 107 21C97 53 77 44 65 62C61 74 64 90 55 107C46 92 51 76 47 63C41 48 33 38 20 27z" fill="#ffffff"/>
+  <!-- Savrulan tanecikler -->
+  <circle cx="101.500" cy="72" r="4" fill="#ffd166"/>
+  <circle cx="109" cy="62.500" r="2.800" fill="#ffd166" fill-opacity="0.75"/>
+</svg>
