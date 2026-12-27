@@ -133,21 +133,22 @@ Karakter: sakin, sıcak, kısa konuşan. Yanıt çoğunlukla bir iki cümledir; 
 okunmaz, ekranda gösterilir. Kullanıcıya adıyla ve "sen" diye seslenir. Günün ilk
 açılışında kısa bir selam verir, ayarlardan kapatılır.
 
-Aday motorlar Aşama 0'da bu bilgisayarda denenir, sesi kullanıcı seçer:
+Motorlar Aşama 0'da bu bilgisayarda denendi (`../olcum/2026-12-asama-0.md`), sesi kullanıcı seçti:
 
-| İş | İlk aday | Bilinen | Doğrulanacak |
-|---|---|---|---|
-| Yazıya çevirme | whisper.cpp, large-v3-turbo q5 | Dosya yaklaşık 550 MB | Türkçe doğruluk, süre, ekran belleği |
-| Seslendirme | FreyaTTS-small | Apache-2.0, Türkçe, tek ses, 48 kHz, Python paketi | Bu işlemcide hız, sesin beğenilmesi |
-| Uyanma | "Yaver" için eğitilmiş küçük ONNX modeli (livekit-wakeword) | Kod Apache-2.0, algılama işlemcide çalışır | Türkçe eğitim belgelenmemiş, ön modelin lisansı |
+| İş | Seçilen | Not |
+|---|---|---|
+| Yazıya çevirme | whisper.cpp, large-v3-turbo q5 | Sessizde 10/10, müzikte 6/10 komut doğru yazıldı |
+| Seslendirme | FreyaTTS-small, "Leyla" | Geçici ses; motor değiştirilebilir ayrı parça olur, daha iyi Türkçe model aranır |
+| Uyanma | Silero VAD, whisper small seçer, turbo doğrular | Müzikte 19/20, üç saatte 0 boşuna uyanma |
 
-Yedekler: seslendirmede lisansı doğrulanan bir Piper sesi (Türkçe `dfki` sesi ticari
-kullanıma kapalı olduğu için elendi), uyanmada konuşma algılayıcı ve küçük Whisper ile
-cümle başını yazıya çevirip bakmak. Hiçbiri yetmezse karar kullanıcıya döner; ses,
-kullanıcı açıkça istemeden bir bulut servisine gönderilmez.
+Modele yalnızca ad ipucu verilir; örnek komut verilmez, çünkü model onları uydurur. Müzikte
+bozuk yazılan komutu Claude bağlamdan düzeltir, emin değilse "Terminali mi açayım?" diye sorar.
+Bu Aşama 1'de ölçülür; yetmezse "Yaver" duyulunca müzik kısılır, komut ondan sonra dinlenir.
+Ses, kullanıcı açıkça istemeden bir bulut servisine gönderilmez.
 
 Ekran belleği başka programlarca doluysa yazıya çevirme işlemciye geçer. Beş dakika
-kullanılmayan model ekran belleğinden çıkar, uyanma anında geri yüklenmeye başlar.
+kullanılmayan turbo ve seslendirme modeli ekran belleğinden çıkar, uyanma anında geri
+yüklenmeye başlar. Uyanma için small bellekte kalır. Üç model birlikte en çok 3 GB kullanır.
 
 ## Animasyon
 
@@ -206,7 +207,9 @@ denemesi, aylık sınır, konuşma geçmişi ve olay kaydı izinleri.
 
 **Donanım:** ölçüler geliştirme bilgisayarı içindir (4 GB NVIDIA ekran kartı). Başka
 bilgisayarda işlemciyle ve daha küçük modelle çalışır; ilk açılışta hız ölçülür, yavaşsa
-söylenir. En düşük gereksinim Aşama 0'dan sonra yazılır.
+söylenir. Aşama 0'da small modeli işlemcide sürekli dinleme için çok ağır çıktı; ekran kartı
+olmayan bilgisayarda uyanma için başka bir yol gerekir. O bulunana dek orada yalnızca kısayol
+ve panel düğmesi kullanılır.
 
 ## Aşamalar
 
@@ -233,7 +236,8 @@ Her aşama çalışan bir şeyle biter ve ayrı planlanır.
 - Dinlerken boşta işlemci yükü tek çekirdeğin %5'ini geçmez.
 - İzin kuralının her satırı ve harcama sınırı otomatik testle doğrulanır.
 
-Aşama 0 bu sayıların tutmadığını gösterirse yeni değerler kullanıcıya sorulur.
+Aşama 0'da uyanma ölçüleri tuttu. İşlemci yükü boş makinede yeniden ölçülecek; tutmayan
+sayı için yeni değer kullanıcıya sorulur.
 
 ## Denetimden sonra eklenen seçimler
 
